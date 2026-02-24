@@ -33,6 +33,12 @@ function calculate(operand1, operand2, operation) {
         case '/':
             uri += "?operation=divide";
             break;
+        case '^':
+            uri += "?operation=power";
+            break;
+        case 'sqrt':
+            uri += "?operation=sqrt";
+            break;
         default:
             setError();
             return;
@@ -116,6 +122,14 @@ function operationPressed(op) {
     state = states.operator;
 }
 
+function sqrtPressed() {
+    var value = getValue();
+    operand1 = value;
+    operand2 = 0;
+    operation = 'sqrt';
+    calculate(operand1, operand2, operation);
+}
+
 function equalPressed() {
     if (state < states.operand2) {
         state = states.complete;
@@ -138,7 +152,7 @@ document.addEventListener('keypress', (event) => {
         numberPressed(event.key);
     } else if (event.key == '.') {
         decimalPressed();
-    } else if (event.key.match(/^[-*+/]$/)) {
+    } else if (event.key.match(/^[-*+/^]$/)) {
         operationPressed(event.key);
     } else if (event.key == '=') {
         equalPressed();
